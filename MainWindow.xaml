@@ -1,0 +1,90 @@
+﻿<Window x:Class="ElectronicsWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Менеджер електроніки" Height="540" Width="700">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Тип -->
+        <Label Content="Тип пристрою:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+        <ComboBox x:Name="DeviceTypeComboBox"
+                  Grid.Row="0" Grid.Column="1" Width="150"
+                  SelectionChanged="DeviceTypeComboBox_SelectionChanged">
+            <ComboBoxItem Content="Phone"/>
+            <ComboBoxItem Content="Laptop"/>
+            <ComboBoxItem Content="SmartWatch"/>
+        </ComboBox>
+
+        <!-- Поля вводу -->
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Vertical" Margin="0,10,0,10">
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="Бренд:" Width="120"/>
+                <TextBox x:Name="BrandTextBox" Width="150"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="Ціна:" Width="120"/>
+                <TextBox x:Name="PriceTextBox" Width="150"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="Рік:" Width="120"/>
+                <TextBox x:Name="YearTextBox" Width="150"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label x:Name="ExtraLabel" Content="Пам'ять:" Width="120"/>
+                <TextBox x:Name="ExtraTextBox" Width="150"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Button Content="Додати" Width="120" Margin="0,0,10,0" Click="AddButton_Click"/>
+                <Button Content="Перевірити обслуговування" Width="180" Click="CheckMaintenanceButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Назва блоку "Список пристроїв" -->
+        <Label Content="Список пристроїв:" FontWeight="Bold"
+               Grid.Row="2" Grid.Column="0" Margin="0,0,0,5"/>
+
+        <!-- Список пристроїв -->
+        <ListBox x:Name="DevicesListBox"
+                 Grid.Row="2" Grid.Column="0" Margin="0,30,10,0"
+                 SelectionChanged="DevicesListBox_SelectionChanged" />
+
+        <!-- Назва блоку "Деталі пристрою" -->
+        <Label Content="Деталі пристрою:" FontWeight="Bold"
+               Grid.Row="2" Grid.Column="1" Margin="0,0,0,5"/>
+
+        <!-- Деталі -->
+        <TextBox x:Name="DetailsTextBox"
+                 Grid.Row="2" Grid.Column="1"
+                 Margin="0,30,0,0"
+                 Height="240"
+                 TextWrapping="Wrap"
+                 IsReadOnly="True"/>
+
+        <!-- Амортизація -->
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" Margin="0,10">
+            <Button Content="Обчислити амортизацію" Width="180"
+                    Click="CalculateDepreciationButton_Click"/>
+            <TextBox x:Name="TotalDepreciationTextBox"
+                     Width="120" Margin="10,0"
+                     IsReadOnly="True"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
